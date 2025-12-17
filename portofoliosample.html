@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali - Professional Web Developer Portfolio</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%234A90E2' d='M12 2L1 21h22L12 2zm0 3.33L18.67 19H5.33L12 5.33z'/%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset and Global Styles */
+        :root {
+            --dark-bg: #1A1A2E;
+            --secondary-bg: #2C2C40;
+            --accent-color: #4A90E2; /* Vibrant Blue */
+            --text-color-light: #E0E0FF;
+            --text-color-muted: #A0A0C0;
+            --font-primary: 'Montserrat', sans-serif;
+            --font-secondary: 'Roboto', sans-serif;
+            --section-padding: 80px 0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-secondary);
+            background-color: var(--dark-bg);
+            color: var(--text-color-light);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-primary);
+            color: var(--text-color-light);
+        }
+
+        h2 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        section {
+            padding: var(--section-padding);
+        }
+
+        /* Utility/Component Styles */
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: var(--accent-color);
+            color: var(--dark-bg);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-primary);
+        }
+
+        .btn:hover {
+            background-color: #6daaf5; /* Lighter shade of accent */
+            transform: translateY(-2px);
+        }
+        
+        /* Header/Navigation Styles */
+        #header {
+            background-color: rgba(26, 26, 46, 0.95); /* Semi-transparent dark background */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-color-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-family: var(--font-primary);
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Hamburger menu for mobile */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: var(--accent-color);
+        }
+
+        /* Hero Section Styles */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(26, 26, 46, 0.7), rgba(26, 26, 46, 0.9)), url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Cdefs%3E%3Cpattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"%3E%3Cpath d="M 10 0 L 0 0 0 10" fill="none" stroke="%2330304a" stroke-width="0.3"/%3E%3C/pattern%3E%3C/defs%3E%3Crect width="100" height="100" fill="url(%23grid)"/%3E%3C/svg%3E');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.5em;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        /* About Me Section Styles */
+        #about {
+            background-color: var(--secondary-bg);
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            font-size: 1.1em;
+            color: var(--text-color-muted);
+            margin-bottom: 20px;
+        }
+
+        /* Skills Section Styles */
+        #skills {
+            background-color: var(--dark-bg);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-group {
+            background-color: var(--secondary-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .skill-group:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-group h3 {
+            color: var(--accent-color);
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .skill-group ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .skill-group ul li {
+            background-color: #3C3C58;
+            color: var(--text-color-light);
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 4px;
+            font-weight: 400;
+            font-size: 0.9em;
+            transition: background-color 0.3s;
+        }
+        
+        .skill-group.soft-skills ul li {
+            background-color: var(--accent-color);
+            color: var(--dark-bg);
+        }
+
+        /* Projects Section Styles */
+        #projects {
+            background-color: var(--secondary-bg);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: var(--dark-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-left: 5px solid var(--accent-color);
+            transition: box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.2);
+        }
+
+        .project-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .project-card p {
+            margin-bottom: 20px;
+            color: var(--text-color-muted);
+        }
+
+        /* Contact Section Styles */
+        #contact {
+            background-color: var(--dark-bg);
+        }
+
+        .contact-form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--secondary-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--text-color-light);
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #3C3C58;
+            border-radius: 4px;
+            background-color: var(--dark-bg);
+            color: var(--text-color-light);
+            font-family: var(--font-secondary);
+            resize: vertical;
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+        }
+
+        /* Footer Styles */
+        #footer {
+            background-color: #11111A;
+            color: var(--text-color-muted);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9em;
+        }
+
+
+        /* =================== */
+        /* MEDIA QUERIES */
+        /* =================== */
+
+        /* Tablet and Smaller Desktop (<= 992px) */
+        @media (max-width: 992px) {
+            .nav-content {
+                padding: 15px 10px;
+            }
+
+            nav ul {
+                margin-left: 15px;
+            }
+            
+            nav ul li {
+                margin-left: 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 3.5em;
+            }
+
+            .hero-content p {
+                font-size: 1.3em;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+        }
+
+        /* Mobile (<= 768px) */
+        @media (max-width: 768px) {
+            .nav-content {
+                padding: 10px 20px;
+            }
+
+            nav {
+                display: none; /* Hide desktop menu */
+                width: 100%;
+                position: absolute;
+                top: 60px; /* Adjust based on header height */
+                left: 0;
+                background-color: rgba(26, 26, 46, 0.98);
+                padding-bottom: 10px;
+            }
+
+            nav.active {
+                display: block; /* Show menu when active */
+            }
+
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 10px 0;
+            }
+
+            .menu-toggle {
+                display: block; /* Show hamburger icon */
+            }
+
+            /* Hero Section Adjustments */
+            #hero {
+                height: 80vh;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+
+            .hero-content p {
+                font-size: 1.1em;
+            }
+
+            /* General Adjustments */
+            h2 {
+                font-size: 1.8em;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+            
+            #skills .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #projects .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-container {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Extra Small Devices (<= 480px) */
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5em;
+            }
+            
+            .hero-content h1 {
+                font-size: 2em;
+            }
+
+            .btn {
+                padding: 8px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="nav-content container">
+            <a href="#hero" class="logo">Ali<span style="color:var(--text-color-light);">.Dev</span></a>
+            <nav id="navbar">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Hi, I'm Ali,</h1>
+            <p>A Creative Web Developer & Problem Solver</p>
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>Hello! I'm Ali, a dedicated Frontend Developer passionate about building beautiful, accessible, and highly functional web applications. My expertise lies in transforming complex design concepts into pixel-perfect, responsive user interfaces.</p>
+                <p>I thrive in environments that value collaboration and continuous learning. With a strong foundation in modern web technologies and a keen eye for detail, I aim to create exceptional user experiences that drive business results.</p>
+                <a href="#contact" class="btn">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>Technical & Soft Skills</h2>
+            <div class="skills-grid">
+                
+                <div class="skill-group tech-skills">
+                    <h3>Technical Expertise</h3>
+                    <ul>
+                        <li>HTML5</li>
+                        <li>CSS3 / SASS</li>
+                        <li>Flexbox / Grid</li>
+                        <li>JavaScript (ES6+)</li>
+                        <li>React / Redux</li>
+                        <li>Vue.js (Basic)</li>
+                        <li>Node.js (Basic)</li>
+                        <li>Git / GitHub</li>
+                        <li>Responsive Design</li>
+                        <li>UI/UX Principles</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group soft-skills">
+                    <h3>Professional Qualities</h3>
+                    <ul>
+                        <li>Problem Solver</li>
+                        <li>Teamwork</li>
+                        <li>Adaptability</li>
+                        <li>Effective Communication</li>
+                        <li>Attention to Detail</li>
+                        <li>Time Management</li>
+                        <li>Client Focus</li>
+                        <li>Continuous Learner</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <h3>E-commerce Website Mockup</h3>
+                    <p>A responsive, modern UI for a fictional fashion e-commerce platform. Focused on clear navigation, product display, and a streamlined checkout process using advanced CSS Grid and Flexbox techniques.</p>
+                    <a href="#" class="btn" onclick="alert('Demo link placeholder. Not functional.')">View Project</a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Mobile App UI/UX Design</h3>
+                    <p>Conceptualized and built a prototype for a task management mobile application using React Native components (placeholder). The focus was on intuitive gesture-based interaction and a clean, dark-mode-first aesthetic.</p>
+                    <a href="#" class="btn" onclick="alert('Demo link placeholder. Not functional.')">View Project</a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Simple API Integration Dashboard</h3>
+                    <p>A data visualization dashboard built with vanilla JavaScript and Chart.js, integrating with a public REST API (placeholder) to display real-time analytics. Emphasized performance and accessibility.</p>
+                    <a href="#" class="btn" onclick="alert('Demo link placeholder. Not functional.')">View Project</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Contact Me</h2>
+            <div class="contact-form-container">
+                <p style="text-align: center; margin-bottom: 25px; color: var(--text-color-light);">I'm currently available for new opportunities. Let's build something great together!</p>
+                <form class="contact-form" action="mailto:ali.dev@example.com" method="post" enctype="text/plain">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Your Name">
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required placeholder="Tell me about your project..."></textarea>
+
+                    <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                    <p style="text-align: center; margin-top: 15px; color: var(--text-color-muted); font-size: 0.9em;">(Form uses 'mailto:' for demonstration; a backend is required for real submissions.)</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <p>&copy; <span id="current-year"></span> Ali. All Rights Reserved. | Designed with <span style="color: #E24A4A;">&hearts;</span> by an expert Frontend Developer.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Get the current year for the footer copyright
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Navigation Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navbar = document.getElementById('navbar');
+        const navLinks = navbar.querySelectorAll('a');
+
+        menuToggle.addEventListener('click', () => {
+            navbar.classList.toggle('active');
+        });
+
+        // Close mobile menu when a link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                // Check if the menu is open (for mobile)
+                if (navbar.classList.contains('active')) {
+                    navbar.classList.remove('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
